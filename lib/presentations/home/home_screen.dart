@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hello_app/config/menu/menu_items.dart';
-import 'package:hello_app/presentations/screens/buttons/buttons_screen.dart';
+import 'package:hello_app/presentations/buttons/buttons_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

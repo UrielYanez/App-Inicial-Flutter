@@ -39,7 +39,7 @@ const appMenuItems = <MenuItems>[
   MenuItems(
     title: 'Snackbar y Dialogs',
     subtitle: 'Indicadores en pantalla',
-    url: '/snackbars',
+    url: '/snackbar',
     icon: Icons.info_outline_rounded,
   ),
 
