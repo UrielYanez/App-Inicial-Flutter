@@ -53,8 +53,8 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: '/theme-changer',
-      name: ThemeChanger.name,
-      builder: (context, state) => const ThemeChanger(),
+      name: ThemeChangerScreen.name,
+      builder: (context, state) => const ThemeChangerScreen(),
     ),
     GoRoute(
       path: '/riverpod',

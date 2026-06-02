@@ -1,20 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:hello_app/config/theme/app_theme.dart';
-import 'config/router/app_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hello_app/config/router/app_router.dart';
+import 'package:hello_app/presentations/providers/theme_provider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    const ProviderScope(
+      child: MyApp(),
+    ),
+  );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref){
+
+    final appTheme = ref.watch(themeNotifierProvider);
     return MaterialApp.router(
       routerConfig: appRouter,
+      //home: HomeScreen(),
       debugShowCheckedModeBanner: false,
-      theme: AppTheme( selectColor: 0 ).getTheme(),
+      theme: appTheme.getTheme(),
     );
   }
 }

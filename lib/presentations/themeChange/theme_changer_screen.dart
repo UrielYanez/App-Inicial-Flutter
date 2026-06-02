@@ -1,19 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hello_app/config/theme/app_theme.dart';
+import 'package:hello_app/presentations/providers/theme_provider.dart';
 
-class ThemeChanger extends StatelessWidget {
-  static const String name = 'theme-changer';
-
-  const ThemeChanger({super.key});
+class ThemeChangerScreen extends ConsumerWidget {
+  static final String name = 'theme';
+  const ThemeChangerScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+
+    final selectedColor = ref.watch(themeNotifierProvider).selectColor;
+    final isDarkMode = ref.watch(themeNotifierProvider).isDarkMode;
+
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Theme Changer'),
         actions: [
-          IconButton(onPressed: () {}, icon: Icon(Icons.dark_mode_outlined)),
-        ],
+          IconButton(
+            onPressed: () {
+              ref.read( themeNotifierProvider.notifier).toggleDarkMode();
+            },
+            icon: Icon(isDarkMode ? Icons.light_mode_outlined : Icons.dark_mode_outlined)
+          )
+        ]
       ),
       body: ListView.builder(
         itemCount: colorList.length,
@@ -21,12 +32,15 @@ class ThemeChanger extends StatelessWidget {
           final color = colorList[index];
 
           return RadioListTile(
-            title: Text('Color', style: TextStyle(color: color)),
-            subtitle: Text('Valor'),
+            title: Text('Color', style: TextStyle(color: color),),
+            subtitle: Text('${color.toARGB32()}'),
             activeColor: color,
             value: index,
-            
-            
+            groupValue: selectedColor,
+            onChanged: (value) {
+              ref.read( themeNotifierProvider.notifier).changerColorIndex(index);
+              //selectedColor = index;
+            },
           );
         },
       ),
